@@ -29,7 +29,7 @@ It removes all fog-of-war clouds and shows every friend's location on the map, s
 
 ### 1. Download
 
-Download `LIADS-MapReveal-v1.0.0.zip` from the **[latest release](https://github.com/therealjar/LIADS-MapReveal/releases/latest)**.
+Download the `LIADS-MapReveal-v….zip` file from the **[latest release](https://github.com/therealjar/LIADS-MapReveal/releases/latest)**.
 
 ### 2. Open your game folder
 
@@ -81,7 +81,9 @@ The two launchers in the game folder switch the mod on or off **before** the gam
 | Launcher | Result |
 |---|---|
 | `LIADS Practice (mod ON).bat` | BepInEx + Map Reveal load. Use this for practice. |
-| `LIADS Clean (mod OFF).bat` | BepInEx **doesn't load at all**, so the game is completely unmodded. Use this for real runs. |
+| `LIADS Clean (mod OFF).bat` | Renames the mod loader (`winhttp.dll` → `winhttp.dll.off`). Windows then uses its own `winhttp.dll`, so **no mod code is loaded into the game at all**. Use this for real runs. |
+
+How Clean works: BepInEx only gets into the game through `winhttp.dll` in the game folder. With that file renamed, the game starts exactly as it would without the mod. The other mod files stay in the folder but are never read. *Practice* renames the loader back.
 
 **The setting sticks.** If you last used *Clean*, pressing Play in Steam also starts the game clean, until you use *Practice* again.
 
@@ -93,7 +95,7 @@ To give the shortcut the game's icon: right-click the shortcut → **Properties*
 ### 7. Uninstall
 
 Delete these from the game folder:
-`BepInEx\`, `winhttp.dll`, `doorstop_config.ini`, `.doorstop_version`, the two `.bat` launchers, `LIADS-MapReveal-README.md` and `LIADS-MapReveal-licenses\`.
+`BepInEx\`, `winhttp.dll` (or `winhttp.dll.off`), `doorstop_config.ini`, `.doorstop_version`, the two `.bat` launchers, `LIADS-MapReveal-README.md` and `LIADS-MapReveal-licenses\`.
 
 Steam's **Verify integrity of game files** does **not** remove mod files. You have to delete them yourself.
 If a leaderboard needs proof that your game is unmodded, delete everything above before your runs.
@@ -113,7 +115,7 @@ The BepInEx default (`UnityEngine.dll` / `Application` / `.cctor`) crashes this 
 
 **Nothing happens: fog is still there**
 - Check that you launched with the **Practice** launcher. If you used *Clean* last, Steam's Play button also starts clean.
-- Check that `doorstop_config.ini` says `enabled = true`.
+- Check that the game folder has `winhttp.dll`, not `winhttp.dll.off` (the Practice launcher fixes this), and that `doorstop_config.ini` says `enabled = true`.
 - Check that Steam's **Launch Options** for the game (Properties → General) are empty.
 - Open `BepInEx\LogOutput.log` and look for the line `Map Reveal loaded`. If the log file doesn't exist, BepInEx didn't start.
 - You may have pressed F9 and turned it off. Press it again.
@@ -144,7 +146,7 @@ You need the [.NET SDK 8+](https://dotnet.microsoft.com/download) and the game i
 .\build.ps1 -GameDir "D:\SteamLibrary\steamapps\common\Lovers in a Dangerous Spacetime"
 ```
 
-The script downloads BepInEx 5.4.23.6 x86 once (checked against a pinned SHA-256), compiles the plugin against your game's DLLs and writes `dist\LIADS-MapReveal-v1.0.0.zip`.
+The script downloads BepInEx 5.4.23.6 x86 once (checked against a pinned SHA-256), compiles the plugin against your game's DLLs and writes `dist\LIADS-MapReveal-v<version>.zip`.
 The plugin targets .NET 3.5 (the game's Mono runtime) and uses no NuGet packages. Game files are only referenced, never copied into the repository or the zip.
 
 ## License

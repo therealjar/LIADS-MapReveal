@@ -6,7 +6,7 @@ namespace LIADS.MapReveal
 {
     // Practice tool for Lovers in a Dangerous Spacetime.
     // Clears all fog-of-war clouds and reveals friend locations on the map. ON by default; press F9 to turn it off/on.
-    [BepInPlugin("liads.practice.mapreveal", "LIADS Map Reveal", "1.0.0")]
+    [BepInPlugin("liads.practice.mapreveal", "LIADS Map Reveal", "1.0.1")]
     public class MapRevealPlugin : BaseUnityPlugin
     {
         static bool on = true;

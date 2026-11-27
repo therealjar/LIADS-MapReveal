@@ -9,7 +9,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
-$version = '1.0.0'
+$version = '1.0.1'
 
 # BepInEx 5 x86 (the game is 32-bit). Downloaded once, checked against a pinned hash.
 $bepVersion = '5.4.23.6'

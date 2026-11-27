@@ -16,7 +16,7 @@
     <TargetFramework>net35</TargetFramework>
     <AssemblyName>LIADS.MapReveal</AssemblyName>
     <RootNamespace>LIADS.MapReveal</RootNamespace>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
     <LangVersion>latest</LangVersion>
     <Nullable>disable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
