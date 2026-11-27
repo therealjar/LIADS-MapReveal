@@ -1,0 +1,6 @@
+.cache/
+dist/
+src/bin/
+src/obj/
+*.user
+.vs/
